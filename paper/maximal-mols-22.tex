@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\ZZ}{\mathbb Z_{21}}
+\title{A maximal pair of mutually orthogonal Latin squares of order 22}
+\author{Shuo Zhang\\{\small Independent researcher, ORCID 0009-0001-3612-7703}}
+\date{6 December 2026}
+\hypersetup{pdfauthor={Shuo Zhang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an explicit orthogonal pair of Latin squares of order 22 with no common orthogonal mate. The pair has 3,196 common transversals. Two independently checkable unsatisfiability computations establish that the list is complete and that no 22 members partition the cells. This settles the order 22 case among the possible exceptions in the existence theorem for maximal pairs of Danziger, Wanless and Webb.
+\end{abstract}
+\section{The question and the construction}
+A Latin square on $X$ is a map $X^2\to X$ which is bijective along each row and column. Two squares are orthogonal if their ordered pairs of entries are all distinct. An orthogonal pair is \emph{maximal} if no third square is orthogonal to both. Different pairs of the same order can behave differently. Danziger, Wanless and Webb \cite{dww} proved existence of maximal pairs for every order $n>6$ with possible exceptions $n=2p$, $p\ge11$ prime. We give a witness for the first of these orders.
+
+Use $X=\ZZ\cup\{\infty\}$, with addition fixing $\infty$. Read the following arrays from left to right, indexed from $0$ to $20$:
+\begin{align*}
+ f={}&(13,6,\infty,20,1,9,5,10,18,17,3,12,19,4,16,0,14,11,8,7,15),\\
+ g={}&(9,12,15,4,8,17,0,2,6,19,7,13,18,16,10,14,3,1,11,5,\infty).
+\end{align*}
+For finite $r,c$ define $L(r,c)=r+f(c-r)$ and $M(r,c)=r+g(c-r)$. Complete both arrays by
+\[
+  (L,M)(\infty,c)=(c,c),\quad (L,M)(r,\infty)=(r+2,r+20),\quad
+  (L,M)(\infty,\infty)=(\infty,\infty).
+\]
+The finite entries of $f,g$ run once through all residues except $2,20$, respectively. The finite values of both $f(d)-d$ and $g(d)-d$ run once through the nonzero residues. These observations verify the finite rows and columns, with their missing finite symbols supplied by the displayed boundary entries. The infinite row and column are permutations as well. For $d\ne2,20$, the 19 differences $g(d)-f(d)$ run through the residues other than $0,18$. Translating $r$ at fixed $d$ realizes all ordered pairs with that difference. The infinite row and column supply differences $0$ and $18$. The two exceptional diagonals and the corner supply all pairs involving infinity. This proves orthogonality.
+
+\section{What the two certificates prove}
+A common transversal contains one cell in each row, each column, and each symbol class of both squares. The symbol classes of a common orthogonal mate would partition the board into 22 common transversals. Conversely, assigning a distinct symbol to each member of such a partition gives a Latin square orthogonal to both. We exclude this partition using the data distributed with the paper.
+
+Let $\mathcal T$ denote the supplied list of 3,196 distinct permutations, one column per row. Direct substitution verifies the four transversal conditions for every permutation. We describe two different propositional formulas to establish that this list suffices and that it admits no partition.
+
+\paragraph{All common transversals occur in the list.}
+Use one Boolean variable $x_{rc}$ per cell. For each of the 88 row, column and symbol classes prescribe exactly one chosen cell by one positive clause and all pairwise negative clauses. For each $T\in\mathcal T$ append the clause $\bigvee_{(r,c)\in T}\neg x_{rc}$. A satisfying assignment now represents precisely an unlisted common transversal.
+
+The simultaneous translation of rows, columns and symbols by $+1$ fixes $\infty$ and preserves the two squares by their defining formulas. Translating every listed transversal yields another one in the list, as checked by direct comparison. An unlisted transversal through $(\infty,\infty)$ is already normalized; any other can be translated to one through $(\infty,0)$. For each of the two normalized columns $a$, split further by the columns $b,c$ selected in rows 0 and 1. This exhausts the $2\cdot22^2=968$ cases, including inconsistent choices. In each case add three unit clauses selecting $(\infty,a),(0,b),(1,c)$. The base formula has 484 variables and $88+20{,}328+3{,}196=23{,}612$ clauses, before the three units. Each case has a regenerated refutation checked by \texttt{drat-trim}. The distributed generator, clause hashes and replay script allow these checks to be repeated. Hence there are no missing transversals.
+
+\paragraph{There is no partition by listed transversals.}
+Introduce a variable $y_T$ for each listed transversal. For each cell require $\bigvee_{T\ni (r,c)}y_T$. For each pair of intersecting transversals require $\neg y_T\lor\neg y_U$. Models correspond to partitions since all cells must be covered exactly once, and each transversal has 22 cells. The accompanying DRUP refutation of this second formula terminates with the empty clause. Its generator branches on all compatible transversals through an uncovered cell and emits a clause excluding a failed partial selection after its children have been eliminated. The refutation is checked independently of the search by \texttt{drat-trim} \cite{drat}. Together the two refutations prove that $L,M$ have no common orthogonal mate, establishing the theorem.
+
+\section{Reproducing the result}
+The data files use integers $0,\ldots,21$, with $21$ denoting $\infty$. The repository contains both squares, the list, the exact-cover formula and its proof, and the generators for all 968 completeness refutations. The latter are regenerated one case at a time; the reference table gives each formula's SHA-256 digest. A separate enumeration using exact cover on the 88 classes is provided as a cross-check. The reproduction guide also includes a direct Python check of the absence of a partition within the list. The result concerns this particular pair and order.
+\paragraph{Attribution.} Shuo Zhang directed this AI-assisted project. Claude coordinated the construction, computational proof and Chinese exposition. GPT contributed to the research and independent review and prepared the English release. This working paper awaits external peer review.
+\begin{thebibliography}{2}
+\bibitem{dww} P. Danziger, I. M. Wanless and B. S. Webb, Monogamous latin squares, \emph{J. Combin. Theory Ser. A} \textbf{118} (2011), 796--807, Theorem 1.1. \url{https://doi.org/10.1016/j.jcta.2010.11.011}.
+\bibitem{drat} N. Wetzler, M. J. H. Heule and W. A. Hunt Jr., DRAT-trim: Efficient checking and trimming using expressive clausal proofs, \emph{SAT 2014}. \url{https://github.com/marijnheule/drat-trim}.
+\end{thebibliography}
+\end{document}
